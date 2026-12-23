@@ -137,7 +137,10 @@ export function narrar(e: EstadoPartida, ev: Evento, n = 0): string | null {
       const objetivo = nombreDe(e, ev.objetivo);
       const t = { ...tokensDe(e, ev.atacante), objeto: aA(objetivo), objeto2: deDe(objetivo), deQuien: deDe(objetivo) };
       if (ev.dano === 0) return rellenar(variante(F.ATAQUE_FALLA, n, ev.atacante), t);
-      const banco = esGolpeMortal(e, n, ev.objetivo) ? F.ATAQUE_MATA : F.ATAQUE_HIERE;
+      const mortal = esGolpeMortal(e, n, ev.objetivo);
+      const banco = ev.objetivoDormido
+        ? mortal ? F.ATAQUE_MATA_DORMIDO : F.ATAQUE_HIERE_DORMIDO
+        : mortal ? F.ATAQUE_MATA : F.ATAQUE_HIERE;
       return rellenar(variante(banco, n, ev.atacante), t);
     }
 
@@ -219,7 +222,8 @@ export function narrar(e: EstadoPartida, ev: Evento, n = 0): string | null {
     case "danoDeHechizo": {
       const h = HECHIZOS[ev.hechizo];
       const t = { ...tokensDe(e, ev.objetivo), Hechizo: h.nombre };
-      return rellenar(variante(ev.dano === 0 ? F.HECHIZO_SIN_DANO : F.HECHIZO_DANO, n, ev.objetivo), t);
+      const conDano = ev.objetivoDormido ? F.HECHIZO_DANO_DORMIDO : F.HECHIZO_DANO;
+      return rellenar(variante(ev.dano === 0 ? F.HECHIZO_SIN_DANO : conDano, n, ev.objetivo), t);
     }
 
     case "movimientoExtra":

@@ -106,6 +106,15 @@ function conFigura(e: EstadoPartida, f: Figura): EstadoPartida {
     : { ...e, monstruos: e.monstruos.map((m) => (m.id === f.id ? (f as Monstruo) : m)) };
 }
 
+/**
+ * Dato para el evento: el narrador recibe el estado de después del golpe, y
+ * `aplicarDano` apaga `dormido` al morir, así que solo el evento puede decir
+ * si el objetivo dormía cuando lo golpearon. Solo se escribe cuando es verdad.
+ */
+function marcaDormido(f: Figura): { objetivoDormido?: true } {
+  return f.tipo === "monstruo" && f.dormido ? { objetivoDormido: true } : {};
+}
+
 function aplicarDano(e: EstadoPartida, f: Figura, dano: number): [EstadoPartida, Evento[]] {
   if (dano <= 0) return [e, []];
   const cuerpo = Math.max(0, f.cuerpo - dano);
@@ -819,6 +828,7 @@ function atacar(
       dadosDefensa: res.dadosDefensa,
       escudos: res.escudos,
       dano: res.dano,
+      ...marcaDormido(objetivo),
     },
   ];
 
@@ -1330,6 +1340,7 @@ function lanzarHechizo(
         objetivo: objetivo.id,
         dados: [],
         dano,
+        ...marcaDormido(objetivo),
       });
       const [tras, ev] = aplicarDano(estado, figuraPorId(estado, objetivo.id)!, dano);
       estado = tras;
@@ -1444,6 +1455,7 @@ function lanzarHechizo(
         objetivo: objetivo.id,
         dados: res.dados,
         dano: res.dano,
+        ...marcaDormido(objetivo),
       });
       const [tras, ev] = aplicarDano(estado, figuraPorId(estado, objetivo.id)!, res.dano);
       estado = tras;

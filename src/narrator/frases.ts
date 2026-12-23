@@ -66,6 +66,16 @@ export const ATAQUE_HIERE: readonly string[] = [
   "{Sujeto} abre una herida {objeto} con un tajo rápido.",
 ];
 
+export const ATAQUE_MATA_DORMIDO: readonly string[] = [
+  "{Sujeto} golpea {objeto} mientras duerme, y no llega a despertar.",
+  "{Sujeto} se acerca sin ruido y remata {objeto} en pleno sueño.",
+];
+
+export const ATAQUE_HIERE_DORMIDO: readonly string[] = [
+  "{Sujeto} golpea {objeto}, que sigue dormido, ajeno al golpe.",
+  "{Sujeto} hiere {objeto} en mitad de su sueño, sin que se inmute.",
+];
+
 export const ATAQUE_FALLA: readonly string[] = [
   "{Sujeto} lanza un golpe {objeto}, pero el acero resbala sin encontrar carne.",
   "{Sujeto} ataca {objeto}, que aparta el golpe en el último instante.",
@@ -228,6 +238,11 @@ export const HECHIZO_LANZADO: readonly string[] = [
 export const HECHIZO_DANO: readonly string[] = [
   "{Hechizo} estalla contra {sujeto} y le arranca un grito de dolor.",
   "{Hechizo} alcanza {objeto} de lleno, y el dolor es evidente.",
+];
+
+export const HECHIZO_DANO_DORMIDO: readonly string[] = [
+  "{Hechizo} alcanza {objeto} mientras duerme, sin sacarlo de su sueño.",
+  "{Hechizo} cae sobre {sujeto}, que no se entera de nada.",
 ];
 
 export const HECHIZO_SIN_DANO: readonly string[] = [

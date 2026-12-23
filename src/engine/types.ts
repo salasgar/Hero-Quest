@@ -397,6 +397,8 @@ export type Evento =
       dadosDefensa: CaraCombate[];
       escudos: number;
       dano: number;
+      /** El objetivo dormía antes del golpe; el estado posterior ya no lo dice (T78). */
+      objetivoDormido?: boolean;
     }
   | { tipo: "figuraDerrotada"; figura: IdFigura }
   | {
@@ -440,6 +442,7 @@ export type Evento =
       objetivo: IdFigura;
       dados: CaraCombate[];
       dano: number;
+      objetivoDormido?: boolean;
     }
   | { tipo: "movimientoExtra"; figura: IdFigura; casillas: number }
   /**

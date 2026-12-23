@@ -283,3 +283,41 @@ describe("relato: narrarTodos descarta lo que no se cuenta", () => {
     expect(lineas).toHaveLength(1);
   });
 });
+
+describe("relato: un dormido no grita de dolor (T79)", () => {
+  const base = { tipo: "ataque" as const, atacante: "enano", objetivo: "orco1", dadosAtaque: [], dadosDefensa: [] };
+  const GRITA = /grito|dolor|se tambalea/i;
+
+  it("golpeado sin morir, el dormido no nota nada y la frase no cambia si estaba despierto", () => {
+    const { e } = estado();
+    for (let n = 0; n < 12; n++) {
+      const dormido = narrar(e, { ...base, calaveras: 1, escudos: 0, dano: 1, objetivoDormido: true }, n)!;
+      expect(dormido).not.toMatch(GRITA);
+      expect(dormido).toMatch(/dorm|sue/i);
+      sinHuecos(dormido);
+    }
+    const despierto = { ...base, calaveras: 1, escudos: 0, dano: 1 };
+    expect(narrar(e, despierto, 0)).toBe(narrar(e, { ...despierto, objetivoDormido: false }, 0));
+  });
+
+  it("muerto en el sueño no grita ni muere «despierto»", () => {
+    const { e } = estado();
+    const ev = { ...base, calaveras: 2, escudos: 0, dano: 2, objetivoDormido: true };
+    const conRegistro = { ...e, registro: [ev, { tipo: "figuraDerrotada" as const, figura: "orco1" }] };
+    for (let n = 0; n < 12; n++) {
+      const t = narrar(conRegistro, ev, n)!;
+      expect(t).not.toMatch(GRITA);
+      expect(t).toMatch(/dorm|sue/i);
+      sinHuecos(t);
+    }
+  });
+
+  it("el hechizo que daña a un dormido tampoco le arranca gritos", () => {
+    const { e } = estado();
+    for (let n = 0; n < 12; n++) {
+      const t = narrar(e, { tipo: "danoDeHechizo", hechizo: "bolaDeFuego", objetivo: "orco1", dados: [], dano: 2, objetivoDormido: true }, n)!;
+      expect(t).not.toMatch(GRITA);
+      sinHuecos(t);
+    }
+  });
+});

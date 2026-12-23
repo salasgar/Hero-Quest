@@ -316,3 +316,22 @@ describe("un monstruo muerto no arrastra los hechizos que le lanzaron (T78)", ()
     expect(e.registro.some((x: Evento) => x.tipo === "dormidoDespierta")).toBe(false);
   });
 });
+
+describe("el evento dice si el objetivo dormía antes del golpe (T79)", () => {
+  const escena = (dormido: boolean) => {
+    const e = conMago({ monstruos: [{ id: "goblin1", especie: "goblin", celda: c(4, 1) }] });
+    return { ...e, monstruos: e.monstruos.map((m) => ({ ...m, dormido })) };
+  };
+  const dano = (e: EstadoPartida) =>
+    hacer(e, { tipo: "lanzarHechizo", hechizo: "genio", objetivo: "goblin1", dados: [CAL, CAL, CAL, CAL] }).registro.find(
+      (x: Evento) => x.tipo === "danoDeHechizo",
+    )!;
+
+  it("lo marca aunque el golpe lo mate y el estado posterior ya lo dé por despierto", () => {
+    expect(dano(escena(true))).toMatchObject({ objetivoDormido: true });
+  });
+
+  it("despierto, el evento no lleva el dato", () => {
+    expect(dano(escena(false))).not.toHaveProperty("objetivoDormido");
+  });
+});
