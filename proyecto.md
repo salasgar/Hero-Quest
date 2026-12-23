@@ -84,16 +84,17 @@ tabla y no los ficheros de tarea.
 
 | Banda | Modelo en el menú | Para qué |
 |---|---|---|
-| ALTO | Fable 5.1 (o Opus 5, si Fable no está en el menú) | Criterio, ambigüedad, cambiar la forma del estado, lo que firma Juan Luis |
-| MEDIO | Sonnet 5 | Conectar lo ya escrito, pantalla, revisar, corregir, programar |
-| BAJO | Haiku 4.5 | Inventariar, extraer, convertir, recuentos (hoy no hay ninguna tarea de esta banda) |
+| ALTO | Opus 5.6, esfuerzo Alto | Criterio, ambigüedad, cambiar la forma del estado, lo que firma Juan Luis |
+| MEDIO | Sonnet 5.5, esfuerzo Medio | Conectar lo ya escrito, pantalla, revisar, corregir, programar |
+| BAJO | Haiku 5.5, esfuerzo Medio | Inventariar, extraer, convertir, recuentos (hoy no hay ninguna tarea de esta banda) |
 
-Comprobado el 2026-09-06. Si el menú ya no tiene estos nombres, quédate con la posición:
+Puesta al día el 2026-12-23 (Juan Luis: Opus para ALTO, no Fable). Si el menú ya no tiene estos nombres, quédate con la posición:
 ALTO es el más capaz que haya, BAJO el más rápido, MEDIO el de en medio.
 
 ## Automatismos activos
 
-**Ninguno, y es a propósito.** Todas las tareas son de escribir código y piden criterio; no
+**Desde el 2026-12-23, el lanzador** (`~/.claude/lanzador/`, fila `HQ`, prioridad baja, hasta 2 a la vez) abre solo las tareas libres,
+por decisión de Juan Luis; lo que sigue es de antes. **Ninguno, y es a propósito.** Todas las tareas son de escribir código y piden criterio; no
 hay nada reversible y aburrido que programar, y en este entorno no están las herramientas de
 programación remota. Si algún día se crea uno: frecuencia < duración esperada < caducidad del
 reclamo, modelo fijado al crearlo según la banda de la tarea, y fila aquí.

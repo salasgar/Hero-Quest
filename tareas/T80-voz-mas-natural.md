@@ -1,5 +1,7 @@
 # T80 · Una voz menos robótica para el diario leído
 
+Espera: nada
+
 **Precondición:** ninguna. **No a la vez que T72, T44** si alguna volviera a estar viva
 (`voz.ts`, `Juego.tsx`) — hoy ambas LISTA.
 **Banda de modelo:** MEDIO — ajuste de parámetros y heurística de selección de voz, sin

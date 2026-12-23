@@ -1,5 +1,7 @@
 # T79 · Un monstruo dormido no grita de dolor
 
+Espera: nada
+
 **Precondición:** ninguna. **No a la vez que T50, T66, T71, T75, T76, T78** si alguna
 volviera a estar viva (`reducer.ts`, `types.ts`) — hoy todas LISTA.
 **Banda de modelo:** MEDIO — acotado, con tests; la parte de qué más cambia mecánicamente

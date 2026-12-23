@@ -1,5 +1,7 @@
 # T82 · Más cofres con monstruo, menos salas vacías, más misiones por dificultad
 
+Espera: nada
+
 **Precondición:** ninguna. **No a la vez que T45, T46, T47, T51, T53, T54, T55, T73**
 si alguna volviera a estar viva (`quests/*.ts`, `scripts/simular.ts`) — hoy todas LISTA.
 **Banda de modelo:** ALTO — igual que T45-T49: mide con el simulador, decide contenido de

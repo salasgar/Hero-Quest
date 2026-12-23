@@ -1,5 +1,7 @@
 # T15 · Buscar un libro de hechizos en una estantería (regla de la casa)
 
+Espera: 13, 14, Juan Luis: las cuatro decisiones del libro de hechizos
+
 **Precondición:** **T13 y T14 hechas.** No es una dependencia de temas: T13 tiene
 `types.ts`, `reducer.ts` y `selectors.ts`, y T14 tiene `TurnPanel.tsx` y `Juego.tsx`, que
 son los cinco ficheros que esta tarea necesita escribir.
