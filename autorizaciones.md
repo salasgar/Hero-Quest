@@ -153,6 +153,12 @@ firma.
 Un personaje solo se mueve una vez por turno; abrir una puerta remata el movimiento. Las casillas que le quedaban se pierden. Regla de la casa: contradice a propósito la lectura del reglamento (p. 12) que fijó la T75.
 Firma y fecha: Juan Luis, 2026-09-10
 
+- **¿Atacar a un monstruo dormido debe tener ventaja** (más daño, o sin tirada de defensa)?
+  Surgió en la T79, que solo arregló la narración. No se ha implementado ni se sabe si el
+  reglamento de 2021 lo dice; hasta su firma, un dormido se defiende y recibe daño como
+  cualquier otro.
+  Firma y fecha (sí/no y cuál):
+
 - **Crear la cuenta de Cloudflare y desplegar el relevo** (`wrangler deploy` de `server/`),
   que es donde quedan guardadas las partidas —el montaje y la lista de acciones— en un
   servicio de terceros. No hay datos personales dentro más allá de los nombres que los niños
