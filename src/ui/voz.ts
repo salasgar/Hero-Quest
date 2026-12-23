@@ -20,10 +20,41 @@ function sintesis(): SpeechSynthesis | null {
   return window.speechSynthesis;
 }
 
-/** Una voz en español si el navegador tiene alguna cargada; si no, la primera que haya. */
-function vozEnEspanol(synth: SpeechSynthesis): SpeechSynthesisVoice | undefined {
-  const voces = synth.getVoices();
-  return voces.find((v) => v.lang.toLowerCase().startsWith("es")) ?? voces[0];
+const sinAcentos = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+// Las voces «compactas» son la prosodia más plana; las mejoradas lo dicen en el nombre.
+const MARCAS_DE_CALIDAD = /enhanced|premium|natural|neural|mejorad|online/;
+// Nombres de voces en español que traen los sistemas; de mejor esfuerzo, no una lista cerrada.
+const NOMBRES_FEMENINOS = /female|mujer|monica|paulina|marisol|helena|laura|sabina|elena|lucia|carmen|isabela|francisca|soledad|angelica|esperanza|dalia|elvira|abril/;
+
+/** Puntuación de una voz: el idioma manda, luego la calidad, luego «la narradora». */
+function puntuar(v: SpeechSynthesisVoice): number {
+  const lang = v.lang.toLowerCase().replace("_", "-");
+  if (!lang.startsWith("es")) return -1;
+  const nombre = sinAcentos(v.name);
+  return (
+    1 +
+    (MARCAS_DE_CALIDAD.test(nombre) ? 4 : 0) +
+    (lang === "es-es" ? 2 : 0) +
+    (NOMBRES_FEMENINOS.test(nombre) ? 1 : 0)
+  );
+}
+
+/**
+ * La mejor voz en español de la lista; si no hay ninguna, la primera que haya.
+ * En un empate gana la que viene antes, para que no cambie de una lectura a otra.
+ */
+export function elegirVoz(voces: readonly SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
+  let mejor: SpeechSynthesisVoice | undefined;
+  let puntos = 0;
+  for (const v of voces) {
+    const p = puntuar(v);
+    if (p > puntos) {
+      mejor = v;
+      puntos = p;
+    }
+  }
+  return mejor ?? voces[0];
 }
 
 // -------------------------------------------------------------- «¿está leyendo?»
@@ -58,8 +89,12 @@ export function useVozLeyendo(): boolean {
 
 // -------------------------------------------------------------- lectura
 
+/** Un punto por debajo de 1 suena menos atropellado; sin poder oírlo aquí, se afina jugando. */
+export const VELOCIDAD_POR_DEFECTO = 0.94;
+export const TONO_POR_DEFECTO = 1.05;
+
 /** Lee un texto en voz alta. Se resuelve cuando termina (o si no hay voz que leer con). */
-export function leerTexto(texto: string, velocidad = 1): Promise<void> {
+export function leerTexto(texto: string, velocidad = VELOCIDAD_POR_DEFECTO, tono = TONO_POR_DEFECTO): Promise<void> {
   return new Promise((resolve) => {
     const synth = sintesis();
     if (!synth) {
@@ -67,9 +102,10 @@ export function leerTexto(texto: string, velocidad = 1): Promise<void> {
       return;
     }
     const u = new SpeechSynthesisUtterance(texto);
-    const voz = vozEnEspanol(synth);
+    const voz = elegirVoz(synth.getVoices());
     if (voz) u.voice = voz;
     u.rate = velocidad;
+    u.pitch = tono;
 
     pendientes += 1;
     avisar();
