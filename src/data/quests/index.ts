@@ -131,8 +131,10 @@ const CAVERNAS: MisionCompleta = congelar({
  * cavernas contra el 55 % del torreón (medido tras el arreglo de T66), y la
  * regla del catálogo es tajante —«si una misión nueva desordena la lista, se
  * reordena la lista: no se retocan los pesos de Zargon ni se arregla la
- * primera misión»—, así que el orden de escritura cede al de la medida. Las
- * tablas están en la terminada de cada tarea.
+ * primera misión»—, así que el orden de escritura cede al de la medida. T82
+ * volvió a medir las tres al ponerles arcones con guardián (98, 56 y 44 %
+ * antes; 97, 57 y 42 % después) y el orden no cambia. Las tablas están en la
+ * terminada de cada tarea.
  */
 export const MISIONES: readonly MisionCompleta[] = Object.freeze([CALABOZO, CAVERNAS, TORREON]);
 

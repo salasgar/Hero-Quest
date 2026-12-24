@@ -17,8 +17,9 @@
  *
  * Las 22 salas siguen abiertas y con texto, como en el calabozo: el tablero
  * es el que es y Juan Luis pidió que todas fuesen accesibles. Las que la
- * misión no usa se abren vacías, y sus textos cuentan un torreón
- * abandonado, no el calabozo de la primera misión.
+ * misión no usa se abren vacías —menos dos, que desde T82 tienen un arcón con
+ * su guardián—, y sus textos cuentan un torreón abandonado, no el calabozo de
+ * la primera misión.
  */
 
 import type { Celda, Mision, Mueble, Puerta, Trampa } from "../../engine/types";
@@ -64,11 +65,14 @@ export const MISION_TORREON: Mision = {
       "colgando, y dos esqueletos que se ponen firmes como si aún fueran soldados.",
     k: "La capilla del torreón, profanada: un altar de piedra negra en el centro, un esqueleto arrodillado ante él y un zombi que arrastra los pies.",
 
+    // Los dos arcones guardados de T82, fuera del camino al trono.
+    h: "La sala de los mapas. En la pared, un mapa de las aldeas del valle con cruces en tinta roja. Un orco está pintando otra cruz, y a su lado hay un arcón del último saqueo.",
+    s: "La herrería. El yunque sigue caliente, y el goblin que le daba al fuelle no ha tenido tiempo de esconderse. En el rincón, un arcón con herrajes nuevos.",
+
     // El resto del torreón, abandonado. Se abre vacío.
     a: "La sala de la tarima. Un estrado de madera donde un día se juzgó a alguien. Las sillas siguen en su sitio; los jueces, no.",
     b: "La cocina. Ollas boca abajo, un fuego frío y un olor a grasa vieja que se pega a la ropa.",
     g: "El almacén de grano, vacío. Las ratas se fueron cuando se acabó el grano. Mejor no preguntar adónde.",
-    h: "La sala de los mapas. En la pared, un mapa de las aldeas del valle con cruces en tinta roja sobre cada una.",
     l: "El cuarto dorado. Aquí guardaba el rey el oro del peaje; ahora solo queda el brillo en las paredes.",
     m: "Un pasadizo con literas de piedra. Alguien durmió aquí anoche: la paja aún está hundida.",
     n: "Un cuarto de aperos, con cadenas y ganchos colgando del techo. No conviene saber para qué eran.",
@@ -76,7 +80,6 @@ export const MISION_TORREON: Mision = {
     p: "La sala de las aspas: molinos de mano para el grano, quietos. Del techo cuelga una campana sin badajo.",
     q: "Una celda de piedra gris con un ventanuco. Alguien rascó en la pared «no confiéis en el fimir».",
     r: "Una sala salmón con una alfombra podrida. Debajo de la alfombra, un suelo que suena a hueco.",
-    s: "La herrería. El yunque sigue caliente. Alguien estaba forjando aquí hace un momento.",
     t: "La sala roja: las paredes están pintadas con sangre de buey, o eso queréis creer.",
     u: "Un cuarto naranja con una escalera de mano que no lleva a ninguna parte.",
     v: "Una sala verde y agrietada. Por las grietas se cuela el viento de la montaña, y con él un aullido lejano.",
@@ -149,8 +152,9 @@ export const PUERTAS_TORREON: Puerta[] = [
 /**
  * Los monstruos, sala por sala y en el orden del camino al trono.
  *
- * Veinte en siete salas, frente a los diecisiete en doce del calabozo: aquí
- * están juntos y en el camino, no repartidos. La escalada es deliberada: la
+ * Veinte en las siete salas de la misión, juntos y en el camino, no
+ * repartidos como en el calabozo; y dos más, sueltos, guardando un arcón cada
+ * uno en el torreón abandonado (T82). La escalada es deliberada: la
  * primera sala (`c`) es del nivel del calabozo, la antesala (`e`) ya tiene un
  * fimir con dos orcos, y el salón del trono junta al guerrero del Caos —4
  * dados de ataque, 4 de defensa, 3 de cuerpo: el primer monstruo que puede
@@ -195,6 +199,12 @@ export const MONSTRUOS_TORREON: Array<{ id: string; especie: EspecieMonstruo; ce
   // sala grande atrae a cualquier grupo que baje por la escalera.
   { id: "esqueleto3", especie: "esqueleto", celda: c(11, 8) },
   { id: "zombi1", especie: "zombi", celda: c(14, 10) },
+
+  // Los dos arcones de T82, con un guardián solo cada uno: la sala de los
+  // mapas (h) y la herrería (s). Son un desvío que paga con tesoro; el camino
+  // al trono sigue siendo el mismo.
+  { id: "orco8", especie: "orco", celda: c(6, 5) },
+  { id: "goblin7", especie: "goblin", celda: c(10, 16) },
 ];
 
 /**
@@ -226,6 +236,9 @@ export const MUEBLES_TORREON: Mueble[] = [
   { id: "mesa2", tipo: "mesa", celdas: [c(18, 2), c(19, 2)], bloqueaPaso: true, bloqueaVista: false },
   { id: "trono1", tipo: "trono", celdas: [c(23, 2)], bloqueaPaso: true, bloqueaVista: false },
   { id: "arcon1", tipo: "arcon", celdas: [c(20, 8)], bloqueaPaso: true, bloqueaVista: false },
+  // T82: los otros dos arcones de cartón, en la sala de los mapas y la herrería.
+  { id: "arcon2", tipo: "arcon", celdas: [c(5, 4)], bloqueaPaso: true, bloqueaVista: false },
+  { id: "arcon3", tipo: "arcon", celdas: [c(9, 17)], bloqueaPaso: true, bloqueaVista: false },
   { id: "tumba1", tipo: "tumba", celdas: [c(23, 7), c(24, 7)], bloqueaPaso: true, bloqueaVista: false },
   { id: "altar1", tipo: "altar", celdas: [c(12, 9), c(13, 9)], bloqueaPaso: true, bloqueaVista: false },
 ];

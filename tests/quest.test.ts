@@ -92,7 +92,7 @@ describe("«El calabozo del guardián» encaja en el tablero", () => {
     }
   });
 
-  it("las salas pobladas de T55: doce con monstruo, ninguna más dura que la del guardián", () => {
+  it("las salas pobladas de T55 y T82: trece con monstruo, ninguna más dura que la del guardián", () => {
     // Firma de Juan Luis del 2026-09-06: salas con monstruos y tesoros, y el
     // 100 % de victorias de la primera misión está bien. La barra de dureza es
     // la sala del guardián: un fimir solo, 3 dados de ataque y 2 de cuerpo.
@@ -101,8 +101,8 @@ describe("«El calabozo del guardián» encaja en el tablero", () => {
       const s = salaEn(m.celda.x, m.celda.y)!;
       porSala.set(s, [...(porSala.get(s) ?? []), m]);
     }
-    expect(porSala.size).toBe(12);
-    expect(MONSTRUOS_CALABOZO).toHaveLength(17);
+    expect(porSala.size).toBe(13);
+    expect(MONSTRUOS_CALABOZO).toHaveLength(18);
     const guardian = MONSTRUOS.fimir;
     for (const [sala, ms] of porSala) {
       expect(ms.length, `la sala ${sala} tiene ${ms.length} monstruos`).toBeLessThanOrEqual(3);
@@ -295,6 +295,27 @@ describe.each(MISIONES.map((m) => [m.mision.id, m] as const))("la misión «%s»
   });
 });
 
+// -------------------------------------------------------- arcones con guardián (T82)
+
+/**
+ * Juan Luis pidió más cofres con monstruo. Se fija solo para las tres misiones
+ * que hay, sala por sala; no es una norma para las que vengan, que pueden
+ * querer un arcón sin nadie delante.
+ */
+describe("los arcones con guardián de T82", () => {
+  it.each([
+    ["calabozo", ["c", "s", "v"]],
+    ["cavernas", ["g", "i", "s"]],
+    ["torreon", ["h", "i", "s"]],
+  ])("en «%s» hay tres, y en la sala de cada uno espera un monstruo", (id, salas) => {
+    const m = MISIONES.find((x) => x.mision.id === id)!;
+    const conArcon = m.muebles.filter((x) => x.tipo === "arcon").map((x) => salaEn(x.celdas[0]!.x, x.celdas[0]!.y));
+    expect(conArcon.sort()).toEqual(salas);
+    const conMonstruo = new Set(m.monstruos.map((x) => salaEn(x.celda.x, x.celda.y)));
+    for (const sala of conArcon) expect(conMonstruo.has(sala), `al arcón de la sala ${sala} no lo guarda nadie`).toBe(true);
+  });
+});
+
 // ------------------------------------------------------------------ el torreón (T46)
 
 import { MISION_TORREON, MONSTRUOS_TORREON, PUERTAS_TORREON } from "../src/data/quests/torreon";
@@ -338,14 +359,16 @@ describe("«El torreón del Señor de la Guerra» (T46)", () => {
       expect(MONSTRUOS_TORREON.some((m) => salaEn(m.celda.x, m.celda.y) === sala), `la sala ${sala} está sin guardia`).toBe(true);
   });
 
-  it("veinte monstruos en siete salas, del nivel del calabozo en la primera al jefe que pega más que el guardián", () => {
+  it("veinte monstruos en siete salas y dos guardianes de arcón (T82), del nivel del calabozo en la primera al jefe que pega más que el guardián", () => {
     const porSala = new Map<string, typeof MONSTRUOS_TORREON>();
     for (const m of MONSTRUOS_TORREON) {
       const s = salaEn(m.celda.x, m.celda.y)!;
       porSala.set(s, [...(porSala.get(s) ?? []), m]);
     }
-    expect(MONSTRUOS_TORREON).toHaveLength(20);
-    expect([...porSala.keys()].sort()).toEqual(["c", "d", "e", "f", "i", "j", "k"]);
+    expect(MONSTRUOS_TORREON).toHaveLength(22);
+    expect([...porSala.keys()].sort()).toEqual(["c", "d", "e", "f", "h", "i", "j", "k", "s"]);
+    // La sala de los mapas y la herrería son un desvío: un guardián solo en cada una.
+    for (const sala of ["h", "s"]) expect(porSala.get(sala), `la sala ${sala}`).toHaveLength(1);
     const ataqueMaximo = (sala: string) => Math.max(...porSala.get(sala)!.map((m) => MONSTRUOS[m.especie].ataque));
     // El cuerpo de guardia, junto a la escalera, no pasa de la barra del calabozo (el fimir).
     expect(ataqueMaximo("c")).toBeLessThanOrEqual(MONSTRUOS.fimir.ataque);

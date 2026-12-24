@@ -44,16 +44,19 @@
  * arreglo de T66), así que el catálogo (`quests/index.ts`) pone estas
  * cavernas **delante** del torreón, no detrás como se escribieron: la regla
  * del catálogo manda reordenar por la medida, no por el orden de escritura.
+ * Esas cifras son de cuando se escribió la misión; vueltas a medir en T82
+ * (diciembre de 2026), con los arcones nuevos ya puestos, son 57 % contra 42 %.
  *
  * El camino hasta la caverna reutiliza **las puertas del calabozo tal
  * cual**: son la misma pared física y ya están probadas (el test de
  * alcanzabilidad de T40 las cubre desde T9), más la segunda puerta de `k` de
  * la cuarta medida. Lo que cambia es la entrada —por primera vez, el
  * corredor oeste, no el norte de T46 ni el sur de la primera misión— y el
- * contenido de siete salas: dos pasos estrechos de guardia (`m`, `n`), la
+ * contenido de ocho salas: dos pasos estrechos de guardia (`m`, `n`), la
  * boca de la cueva (`l`), una gruta más ancha (`r`), una cámara con el
- * tesoro del fimir que hace de último guardián (`s`) y la caverna del troll
- * (`k`). Las quince salas restantes se abren vacías, con textos de cueva
+ * tesoro del fimir que hace de último guardián (`s`), la caverna del troll
+ * (`k`) y, desde T82, dos grutas apartadas con un arcón guardado (`g`, `i`).
+ * Las catorce salas restantes se abren vacías, con textos de cueva
  * natural, distintos de los del calabozo y el torreón: aquí no hay
  * castillo, es una gruta bajo la montaña.
  */
@@ -87,6 +90,10 @@ export const MISION_CAVERNAS: Mision = {
     s: "Una cámara con un cofre medio hundido en el barro. Un fimir vigila el tesoro y no parece dispuesto a compartirlo.",
     k: "La gran caverna. El techo se pierde en la oscuridad y una figura enorme se levanta despacio de entre las rocas: el troll de las cavernas os ha visto. A su lado, una gárgola despliega las alas con un chirrido de piedra.",
 
+    // Los dos cofres guardados de T82: un desvío, no el camino.
+    g: "Un derrumbe antiguo bloquea media sala. Dos goblins escarban entre los escombros, y ya han sacado un arcón entero.",
+    i: "Una gruta con estalagmitas como dientes. Entre ellas hay un arcón y muchos huesos, y algunos de esos huesos se están poniendo de pie.",
+
     // El resto de las cuevas, vacías: una gruta natural, no un castillo.
     a: "Una gruta seca, llena de huesos pequeños de animales que se refugiaron aquí y no volvieron a salir.",
     b: "Una bolsa de aire cargado de polvo de roca. Toser aquí dentro se oye en toda la cueva.",
@@ -94,9 +101,7 @@ export const MISION_CAVERNAS: Mision = {
     d: "Una gruta con el techo cubierto de murciélagos dormidos. Mejor no despertarlos.",
     e: "Una charca de agua quieta y oscura. No se le ve el fondo.",
     f: "Una gruta vacía, con las paredes cubiertas de una costra blanca, como sal.",
-    g: "Un derrumbe antiguo bloquea media sala. Por la otra mitad se puede pasar igual.",
     h: "El eco aquí dentro repite cada palabra tres veces, cada vez más bajo.",
-    i: "Una gruta con estalagmitas como dientes. Entre ellas, huesos más grandes que los de fuera.",
     j: "Un pasadizo natural que se estrecha hasta obligar a agacharse. Nadie lo ha hecho hoy.",
     o: "Una gruta con un hilo de agua que baja por la roca y forma un charco diminuto.",
     p: "Una gruta alta, con un agujero en el techo por el que entra un rayo de luz gris.",
@@ -162,8 +167,8 @@ export const PUERTAS_CAVERNAS: Puerta[] = [
 ];
 
 /**
- * Los monstruos: once. Menos que los diecisiete del calabozo o los veinte
- * del torreón, y a propósito: la segunda medida (ver la cabecera del
+ * Los monstruos: once en el camino y cuatro guardando arcones (T82). Menos
+ * que en el calabozo o en el torreón, y a propósito: la segunda medida (ver la cabecera del
  * fichero) subió tanto la guardia de camino que dos héroes caían antes de
  * llegar a la caverna, y con solo dos supervivientes el simulador se
  * enganchaba explorando lo que ya quedaba vacío (la heurística sin
@@ -195,6 +200,14 @@ export const MONSTRUOS_CAVERNAS: Array<{ id: string; especie: EspecieMonstruo; c
   { id: "gargola1", especie: "gargola", celda: c(14, 8) },
   { id: "orco9", especie: "orco", celda: c(11, 9) },
   { id: "orco10", especie: "orco", celda: c(12, 9) },
+
+  // Los dos arcones de T82 (g, i), cada uno con su guardia fija y fuera del
+  // camino al troll: quien quiera el tesoro se desvía y pelea por él. Guardia
+  // floja a propósito, por lo que cuenta el comentario de arriba.
+  { id: "goblin1", especie: "goblin", celda: c(3, 5) },
+  { id: "goblin2", especie: "goblin", celda: c(4, 6) },
+  { id: "esqueleto1", especie: "esqueleto", celda: c(19, 6) },
+  { id: "esqueleto2", especie: "esqueleto", celda: c(20, 7) },
 ];
 
 /**
@@ -208,10 +221,13 @@ export const TRAMPAS_CAVERNAS: Trampa[] = [
 ];
 
 /**
- * El mobiliario: solo el cofre del fimir. Una cueva natural no tiene mesas
- * ni bastidores, y la caverna del troll se deja abierta a propósito, sin
- * nada que le dé cobertura ni le corte el paso a los héroes que la rodeen.
+ * El mobiliario: solo cofres, el del fimir y los dos de T82, que son los tres
+ * que hay de cartón. Una cueva natural no tiene mesas ni bastidores, y la
+ * caverna del troll se deja abierta a propósito, sin nada que le dé cobertura
+ * ni le corte el paso a los héroes que la rodeen.
  */
 export const MUEBLES_CAVERNAS: Mueble[] = [
   { id: "arcon1", tipo: "arcon", celdas: [c(9, 14)], bloqueaPaso: true, bloqueaVista: false },
+  { id: "arcon2", tipo: "arcon", celdas: [c(4, 4)], bloqueaPaso: true, bloqueaVista: false },
+  { id: "arcon3", tipo: "arcon", celdas: [c(20, 5)], bloqueaPaso: true, bloqueaVista: false },
 ];

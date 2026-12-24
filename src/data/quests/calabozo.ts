@@ -56,7 +56,7 @@ export const MISION_CALABOZO: Mision = {
     // T55: las diecisiete que se abrían vacías, para leer en voz alta.
     a: "Una celda con las cadenas todavía colgando de la pared. Nadie las ha tocado en cien años.",
     b: "Otra celda, gemela de la de al lado. En la pared, alguien rascó una cuenta de días que no termina.",
-    c: "Un almacén estrecho. Sacos podridos, y un arcón que parece más nuevo que todo lo demás.",
+    c: "Un almacén estrecho. Sacos podridos, un arcón que parece más nuevo que todo lo demás, y un orco que lo guarda como si fuera suyo.",
     d: "El estudio del hechicero: un escritorio lleno de papeles con una letra que se retuerce.",
     e: "La armería. Un bastidor con lanzas oxidadas, y un orco que las está contando.",
     f: "Una sala vacía y fría. El eco de vuestros pasos vuelve dos veces.",
@@ -162,6 +162,7 @@ export const PUERTAS_CALABOZO: Puerta[] = [
  * cuerpo—, que es lo que mantiene la misión ganable con niños. Cuanto más
  * lejos de la entrada, un poco más de compañía. Esqueletos y zombis son
  * nuevos en la misión: hay que hacer sus figuras (ver la terminada de T55).
+ * T82 añade uno más, en el almacén, para que ningún arcón esté sin guardia.
  * Un test fija el recuento y la dureza por sala.
  */
 export const MONSTRUOS_CALABOZO: Array<{ id: string; especie: EspecieMonstruo; celda: Celda }> = [
@@ -191,6 +192,10 @@ export const MONSTRUOS_CALABOZO: Array<{ id: string; especie: EspecieMonstruo; c
 
   // La armería del noreste (e).
   { id: "orco5", especie: "orco", celda: c(19, 3) },
+
+  // El almacén (c): T82. Era el único de los tres arcones sin nadie delante, y
+  // Juan Luis pidió más tesoros con monstruo. Un orco solo, como en la armería.
+  { id: "orco6", especie: "orco", celda: c(10, 4) },
 ];
 
 /**
