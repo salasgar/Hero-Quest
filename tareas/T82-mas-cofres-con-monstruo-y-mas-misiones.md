@@ -90,6 +90,11 @@ tres.
 - **Con 3 monstruos por sala normal en el reglamento original**, no metas más de los que el
   mapa físico de Juan Luis pueda sostener con las figuras que tiene: es un tablero físico
   (`_COMUN.md`, «El proyecto en dos frases»), no una pantalla sin límite.
+- **Solo hay tres arcones de cartón**, y desde esta tarea las tres misiones usan los tres:
+  un arcón más pide montar otro.
+- **El simulador se para si el Mac se duerme, y no es un cuelgue.** No imprime nada hasta
+  acabar la tabla, así que con la tapa cerrada parece un bucle infinito. Antes de buscarlo en
+  el motor, mira `pmset -g log`; y no lances más de dos simulaciones a la vez.
 
 ## Prohibido
 
